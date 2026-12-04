@@ -12,15 +12,15 @@ document.addEventListener("DOMContentLoaded", async () => {
   // shows the project already in the HTML attributes (blank if none matches)
   select.value = projects.findIndex(
     (p) =>
-      p.shacl === sparnatural.getAttribute("src") &&
+      p.src === sparnatural.getAttribute("src") &&
       p.endpoint === sparnatural.getAttribute("endpoint"),
   );
 
   select.addEventListener("change", () => {
     const project = projects[select.value];
     // an empty link would break Sparnatural, keep the current project
-    if (!project.shacl || !project.endpoint) {
-      console.warn(`Project "${project.name}" has no shacl or endpoint link`);
+    if (!project.src || !project.endpoint) {
+      console.warn(`Project "${project.name}" has no src or endpoint link`);
       return;
     }
     // changing an observed attribute reloads Sparnatural
