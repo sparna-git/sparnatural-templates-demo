@@ -59,12 +59,6 @@
       #yasqe {
         display: none;
       }
-
-      /* green line on the left of each block, as in SHACL Play */
-      .config-block {
-        border-left: 4px solid #28a745;
-        padding-left: 1rem;
-      }
     </style>
   </head>
 
@@ -114,126 +108,23 @@
     </nav>
     <!-- ================= MAIN ================= -->
     <main>
-      <!-- ================= CONFIGURATION ================= -->
+      <!-- ================= PROJECT ================= -->
+      <!-- list of projects in configs/projects.json -->
       <section class="container mt-3">
-        <a data-bs-toggle="collapse" href="#config-panel" role="button">
-          <i class="fa-solid fa-gear"></i>
-          <span data-i18n="config.toggle">Changer de configuration</span>
-        </a>
-        <div class="collapse" id="config-panel">
-          <form id="config-form" class="mt-2" autocomplete="off">
-            <!-- SHACL: uploaded file only -->
-            <h6 class="fw-bold mt-3">
-              <span data-i18n="config.shacl">Configuration SHACL</span>
-              <span class="text-danger">*</span>
-            </h6>
-            <div class="config-block mb-3">
-              <div class="row">
-                <div class="col-md-2">
-                  <label
-                    class="form-label mb-0"
-                    for="cfg-shacl-file"
-                    data-i18n="config.upload"
-                    >Uploader</label
-                  >
-                </div>
-                <div class="col-md-10">
-                  <input
-                    class="form-control"
-                    type="file"
-                    id="cfg-shacl-file"
-                    accept=".ttl"
-                  />
-                  <div class="form-text" data-i18n="config.shaclFileHelp">
-                    Fichier Turtle (.ttl)
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Data: uploaded .rete file, or URL of a SPARQL endpoint / .rete file -->
-            <h6 class="fw-bold">
-              <span data-i18n="config.data">Données</span>
-              <span class="text-danger">*</span>
-            </h6>
-            <div class="config-block mb-3">
-              <div class="row mb-2">
-                <div class="col-md-2">
-                  <div class="form-check">
-                    <input
-                      class="form-check-input"
-                      type="radio"
-                      name="data-mode"
-                      id="data-mode-file"
-                      value="file"
-                    />
-                    <label
-                      class="form-check-label"
-                      for="data-mode-file"
-                      data-i18n="config.upload"
-                      >Uploader</label
-                    >
-                  </div>
-                </div>
-                <div class="col-md-10">
-                  <input
-                    class="form-control"
-                    type="file"
-                    id="cfg-data-file"
-                    accept=".rete"
-                  />
-                  <div class="form-text" data-i18n="config.dataFileHelp">
-                    Fichier .rete, interrogé directement dans le navigateur
-                  </div>
-                </div>
-              </div>
-              <div class="row">
-                <div class="col-md-2">
-                  <div class="form-check">
-                    <input
-                      class="form-check-input"
-                      type="radio"
-                      name="data-mode"
-                      id="data-mode-url"
-                      value="url"
-                      checked
-                    />
-                    <label class="form-check-label" for="data-mode-url"
-                      >URL</label
-                    >
-                  </div>
-                </div>
-                <div class="col-md-10">
-                  <input
-                    class="form-control"
-                    id="cfg-data-url"
-                    placeholder="http://... (endpoint SPARQL ou fichier .rete)"
-                    data-i18n="[placeholder]config.dataUrlPlaceholder"
-                  />
-                  <div class="form-text" data-i18n="config.dataUrlHelp">
-                    Endpoint SPARQL
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div class="d-flex justify-content-end gap-2 mb-3">
-              <button
-                class="btn btn-outline-secondary"
-                type="reset"
-                data-i18n="config.reset"
-              >
-                Vider
-              </button>
-              <button
-                class="btn btn-primary"
-                type="submit"
-                data-i18n="config.reload"
-              >
-                Recharger
-              </button>
-            </div>
-          </form>
+        <div class="row align-items-center">
+          <label
+            class="col-auto col-form-label fw-bold"
+            for="project-select"
+            data-i18n="config.project"
+            >Projet</label
+          >
+          <div class="col-md-4">
+            <select
+              class="form-select"
+              id="project-select"
+              autocomplete="off"
+            ></select>
+          </div>
         </div>
       </section>
 
@@ -590,19 +481,7 @@
             "shareModal.instructions":
               "To share this query, send the following link:",
             "shareModal.title": "Share Query",
-            // configuration panel
-            "config.toggle": "Change configuration",
-            "config.shacl": "SHACL configuration",
-            "config.upload": "Upload",
-            "config.shaclFileHelp": "Turtle file (.ttl)",
-            "config.data": "Data",
-            "config.dataFileHelp":
-              ".rete file, queried directly in the browser",
-            "config.dataUrlPlaceholder":
-              "http://... (SPARQL endpoint or .rete file)",
-            "config.dataUrlHelp": "SPARQL endpoint",
-            "config.reset": "Clear",
-            "config.reload": "Reload",
+            "config.project": "Project",
           },
           fr: {
             "history.title": " Historique",
@@ -614,19 +493,7 @@
             "shareModal.instructions":
               "Pour partager cette requête, envoyez le lien suivant :",
             "shareModal.title": "Partage de requête",
-            // configuration panel
-            "config.toggle": "Changer de configuration",
-            "config.shacl": "Configuration SHACL",
-            "config.upload": "Uploader",
-            "config.shaclFileHelp": "Fichier Turtle (.ttl)",
-            "config.data": "Données",
-            "config.dataFileHelp":
-              "Fichier .rete, interrogé directement dans le navigateur",
-            "config.dataUrlPlaceholder":
-              "http://... (endpoint SPARQL ou fichier .rete)",
-            "config.dataUrlHelp": "Endpoint SPARQL",
-            "config.reset": "Vider",
-            "config.reload": "Recharger",
+            "config.project": "Projet",
           },
         })
         .done(function () {
@@ -662,7 +529,7 @@
 
     <!-- Custom JS -->
     <script src="assets/js/main.js"></script>
-    <script src="assets/js/config-panel.js"></script>
+    <script src="assets/js/project-select.js"></script>
     <script>
       const facetedBrowsingSwitch = document.getElementById(
         "faceted-browsing-switch",
