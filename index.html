@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
@@ -117,7 +117,7 @@
       <!-- ================= CONFIGURATION ================= -->
       <section class="container mt-3">
         <a data-bs-toggle="collapse" href="#config-panel" role="button">
-          <i class="fad fa-cog"></i>
+          <i class="fa-solid fa-gear"></i>
           <span data-i18n="config.toggle">Changer de configuration</span>
         </a>
         <div class="collapse" id="config-panel">
@@ -239,8 +239,7 @@
 
       <!-- ================= SPARNATURAL ================= -->
       <section class="container mt-3">
-
-        <div class="row" style="padding-bottom:10px;">
+        <div class="row" style="padding-bottom: 10px">
           <div class="col-md-6">
             <div class="form-check form-switch">
               <input
@@ -257,7 +256,7 @@
           </div>
         </div>
 
-        <div class="row" >
+        <div class="row">
           <spar-natural
             src="configs/sparnatural-config-garance.ttl"
             endpoint="https://sparql.archives-nationales.culture.gouv.fr/garance/sparql"
@@ -280,7 +279,9 @@
               type="text/x-handlebars-template"
             >
               <div class="custom-item-template">
-                <b>{{#if itemLabel}}{{{itemLabel}}}{{else}}{{{label}}}{{/if}}</b>
+                <b>{{#if
+                    itemLabel
+                  }}{{{itemLabel}}}{{else}}{{{label}}}{{/if}}</b>
                 {{#if bindings.count}}<span
                     class="custom-item-count"
                   >({{bindings.count.value}})</span>{{/if}}
@@ -299,7 +300,9 @@
               type="text/x-handlebars-template"
             >
               <div class="custom-item-template">
-                <b>{{#if itemLabel}}{{{itemLabel}}}{{else}}{{{label}}}{{/if}}</b>
+                <b>{{#if
+                    itemLabel
+                  }}{{{itemLabel}}}{{else}}{{{label}}}{{/if}}</b>
                 {{#if bindings.count}}<span
                     class="custom-item-count"
                   >[{{bindings.count.value}}]</span>{{/if}}
@@ -593,7 +596,8 @@
             "config.upload": "Upload",
             "config.shaclFileHelp": "Turtle file (.ttl)",
             "config.data": "Data",
-            "config.dataFileHelp": ".rete file, queried directly in the browser",
+            "config.dataFileHelp":
+              ".rete file, queried directly in the browser",
             "config.dataUrlPlaceholder":
               "http://... (SPARQL endpoint or .rete file)",
             "config.dataUrlHelp": "SPARQL endpoint",
@@ -661,7 +665,7 @@
     <script src="assets/js/config-panel.js"></script>
     <script>
       const facetedBrowsingSwitch = document.getElementById(
-        "faceted-browsing-switch"
+        "faceted-browsing-switch",
       );
       const sparnaturalElement = document.querySelector("spar-natural");
 
@@ -670,7 +674,7 @@
       facetedBrowsingSwitch.addEventListener("change", () => {
         sparnaturalElement.setAttribute(
           "facetedBrowsing",
-          String(facetedBrowsingSwitch.checked)
+          String(facetedBrowsingSwitch.checked),
         );
       });
     </script>
